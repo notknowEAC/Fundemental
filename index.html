@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+    <head>
+        <title>เว็บไซต์ของ ธราเทพ พิมพิศาล</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+
+        <style>
+body {
+            background-color: #778899;
+            font-family: Itim, sans-serif;
+        }
+        h1 {
+            text-align: center;
+        }
+
+        p {
+            font-size: 16px;
+            text-align: center;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+            border: 10px solid #000099;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: block;
+            margin: 20px auto;
+        }
+
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            background-color: #FFFF;
+        }
+        th, td {
+            border: 1px solid #2F4F4F;
+            padding: 12px;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #E0FFFF;
+        }
+    </style>
+
+    </head>
+    <body>
+        <h1>หน้าแนะนำตัวของฉัน</h1>
+        <img src="studentphoto.jpg" alt ="รูปภาพของฉัน" width="200">
+        <p>สวัสดีครับ/ค่ะ! นี่คือเว็บแนะนำตัวของฉัน</p>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th colspan="2">ข้อมูลส่วนตัว</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>รหัสประจำตัว</td>
+                    <td>683380080-1</td>
+                </tr>
+                <tr>
+                <td>ชื่อ</td>
+                <td>นายธราเทพ พิมพิศาล</td>
+                </tr>
+                <tr>
+                    <td>อีเมล</td>
+                    <td>Tharathep.ph@kkumail.com</td>
+                </tr>
+                <tr>
+                    <td>ความสนใจ</td>
+                    <td>เล่นเกม อ่านหนังสือ นอน</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="rbox">
+        <button onclick="start_random()">กดเพื่อสุ่มตัวเลข 6 หลัก</button>
+        <div id="num">------</div>
+    </div>
+    <script>
+        let n = 0;
+        let numElem = document.getElementById("num");
+
+        function start_random(){
+            if(n>0) return;
+            n = 50;
+            next_number();
+        }
+        function next_number(){
+            var r =  Math.round(Math.random()*999999)+"";
+            numElem.innerText = r.padStart(6,'0');
+            n--;
+            if(n>0){
+               setTimeout(next_number,150-n); 
+            }
+        }
+    </script>
+
+    </body>
+</html>
